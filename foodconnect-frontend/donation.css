@@ -1058,3 +1058,79 @@
         }
 
     }
+/* ==========================================
+   DONATE FOOD - MATCH MY PROFILE NAVBAR
+   Keep all other page styling unchanged
+========================================== */
+
+@media (max-width: 580px) {
+
+    .site-header {
+        height: auto;
+        min-height: 0;
+        padding: 12px 12px 8px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+        background: #FFFFFF;
+        border-bottom: 1px solid #E8EEE8;
+    }
+
+    /* Hide hamburger menu */
+    .site-header button:not(.outline-btn) {
+        display: none !important;
+    }
+
+    /* Logo on the left */
+    .site-header .brand {
+        order: 1;
+        font-size: 23px;
+        gap: 10px;
+        color: #073D2D;
+    }
+
+    .site-header .brand-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    /* Logout / My Account on the right */
+    .site-header .outline-btn {
+        order: 2;
+        background: #073D2D;
+        color: #FFFFFF;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+
+    /* Navigation on second row */
+    .site-header .main-nav {
+        order: 3;
+        width: 100%;
+        flex: 0 0 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 0;
+    }
+
+    .site-header .main-nav a {
+        padding: 7px 0;
+        border: none;
+        font-size: 11px;
+        font-weight: 600;
+        color: #53665B;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .site-header .main-nav a:hover {
+        color: #53665B;
+    }
+}
