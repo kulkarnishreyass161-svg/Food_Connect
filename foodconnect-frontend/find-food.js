@@ -405,6 +405,7 @@ function isAlreadyRequested(donationId) {
 // FILTER DONATIONS
 // ==========================================
 
+
 function getFilteredDonations() {
 
     const search = searchInput.value
@@ -414,6 +415,12 @@ function getFilteredDonations() {
     const vegetarianOnly = vegOnlyFilter
         ? vegOnlyFilter.checked
         : false;
+
+    // DEFAULT MAXIMUM DISTANCE = 25 KM
+    const maximumDistance =
+        distanceFilter.value === "all"
+            ? Infinity
+            : Number(distanceFilter.value || 25);
 
     let filtered = donations.filter(donation => {
 
@@ -427,19 +434,17 @@ function getFilteredDonations() {
             categoryFilter.value === "all" ||
             donation.category === categoryFilter.value;
 
+        // DISTANCE FILTER
         let matchesDistance = true;
 
-        if (distanceFilter.value !== "all") {
-
-            const maximumDistance =
-                Number(distanceFilter.value);
+        if (currentLocation) {
 
             matchesDistance =
                 donation.distanceKm !== null &&
                 donation.distanceKm <= maximumDistance;
         }
 
-        // Vegetarian-only filter
+        // VEGETARIAN FILTER
         const matchesVegetarian =
             !vegetarianOnly || donation.isVegetarian;
 
@@ -451,23 +456,28 @@ function getFilteredDonations() {
         );
     });
 
-
     // SORT BY NEAREST
-
     if (sortFilter.value === "nearest") {
 
         filtered.sort((a, b) => {
 
-            if (a.distanceKm === null) return 1;
-            if (b.distanceKm === null) return -1;
+            if (a.distanceKm === null && b.distanceKm === null) {
+                return 0;
+            }
+
+            if (a.distanceKm === null) {
+                return 1;
+            }
+
+            if (b.distanceKm === null) {
+                return -1;
+            }
 
             return a.distanceKm - b.distanceKm;
         });
     }
 
-
     // SORT BY EXPIRY
-
     if (sortFilter.value === "urgent") {
 
         filtered.sort(
@@ -475,9 +485,7 @@ function getFilteredDonations() {
         );
     }
 
-
     // SORT BY NEWEST
-
     if (sortFilter.value === "newest") {
 
         filtered.sort(
@@ -489,7 +497,6 @@ function getFilteredDonations() {
 
     return filtered;
 }
-
 
 // ==========================================
 // RENDER DONATION CARDS
@@ -959,7 +966,7 @@ function clearFilters() {
 
     searchInput.value = "";
     categoryFilter.value = "all";
-    distanceFilter.value = "all";
+    distanceFilter.value = "25";
     sortFilter.value = "nearest";
 
     if (vegOnlyFilter) {
