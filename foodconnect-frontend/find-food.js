@@ -980,6 +980,11 @@ document.getElementById("emptyClearBtn")
 // USE MY CURRENT LOCATION
 // ==========================================
 
+
+ // ==========================================
+ // USE MY CURRENT LOCATION
+ // ==========================================
+
 async function loadNGOLocation() {
     try {
         const response = await fetch(`${API_URL}/profile`, {
@@ -991,25 +996,30 @@ async function loadNGOLocation() {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message || "Unable to load NGO location.");
+            throw new Error(
+                data.message || "Unable to load NGO location."
+            );
         }
 
-        const latitude = Number(data.user.latitude);
-        const longitude = Number(data.user.longitude);
+        const latitude = data.user.latitude;
+        const longitude = data.user.longitude;
 
-        if (
-            data.user.latitude == null ||
-            data.user.longitude == null ||
-            !Number.isFinite(latitude) ||
-            !Number.isFinite(longitude)
-        ) {
+        if (latitude == null || longitude == null) {
+            currentLocation = null;
+            return false;
+        }
+
+        const lat = Number(latitude);
+        const lon = Number(longitude);
+
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
             currentLocation = null;
             return false;
         }
 
         currentLocation = {
-            latitude,
-            longitude
+            latitude: lat,
+            longitude: lon
         };
 
         return true;
@@ -1022,11 +1032,90 @@ async function loadNGOLocation() {
 }
 
 
+async function useCurrentLocation() {
+
+    if (!navigator.geolocation) {
+        showToast("Geolocation is not supported by this browser.");
+        return;
+    }
+
+    locationButton.disabled = true;
+
+    const originalText = locationButton.textContent;
+
+    locationButton.textContent = "Getting location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        async position => {
+
+            currentLocation = {
+                latitude: position.coords.latitude,
+                longitude: position.coords.longitude
+            };
+
+            donations = donations.map(donation => {
+
+                if (
+                    donation.latitude === null ||
+                    donation.longitude === null
+                ) {
+                    return {
+                        ...donation,
+                        distanceKm: null
+                    };
+                }
+
+                return {
+                    ...donation,
+                    distanceKm: calculateDistance(
+                        currentLocation.latitude,
+                        currentLocation.longitude,
+                        donation.latitude,
+                        donation.longitude
+                    )
+                };
+            });
+
+            renderDonations();
+
+            showToast("Your location is enabled.");
+
+            locationButton.disabled = false;
+            locationButton.textContent = originalText;
+        },
+
+        error => {
+
+            let message = "Unable to get your location.";
+
+            if (error.code === 1) {
+                message = "Location permission denied.";
+            } else if (error.code === 2) {
+                message = "Your location is unavailable.";
+            } else if (error.code === 3) {
+                message = "Location request timed out.";
+            }
+
+            showToast(message);
+
+            locationButton.disabled = false;
+            locationButton.textContent = originalText;
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 60000
+        }
+    );
+}
+
+
 locationButton.addEventListener(
     "click",
     useCurrentLocation
 );
-
 
 // ==========================================
 // INITIALIZE SEARCH FOOD
