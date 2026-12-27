@@ -957,3 +957,104 @@ textarea:focus {
 .location-message.error {
     color: #dc2626;
 }
+
+/* ==========================================
+   FOODCONNECT - MOBILE NAVBAR
+   Match Find Food Page Design
+========================================== */
+
+@media (max-width: 580px) {
+
+    .site-header {
+        height: auto;
+        min-height: 0;
+        padding: 10px 12px 7px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+        background: #FFFFFF;
+    }
+
+    /* Logo and brand - top left */
+    .brand {
+        order: 1;
+        font-size: 18px;
+        gap: 7px;
+        white-space: nowrap;
+    }
+
+    .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+    }
+
+    /* My Account - top right */
+    .site-header .outline-btn {
+        order: 2;
+        padding: 7px 12px;
+        font-size: 10px;
+        border-radius: 10px;
+        white-space: nowrap;
+    }
+
+    /* Navigation links - second row */
+    .main-nav {
+        order: 3;
+        width: 100%;
+        flex: 0 0 100%;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+        margin-top: 7px;
+        padding-top: 2px;
+        font-size: 10px;
+    }
+
+    .main-nav a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 1px 5px;
+        margin: 0;
+        border-bottom: 2px solid transparent;
+        font-size: 10px;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .main-nav a:hover {
+        color: #087B55;
+    }
+
+}
+
+/* Smaller phones */
+@media (max-width: 360px) {
+
+    .site-header {
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .brand {
+        font-size: 16px;
+        gap: 5px;
+    }
+
+    .brand-mark {
+        width: 29px;
+        height: 29px;
+    }
+
+    .main-nav a {
+        font-size: 9px;
+    }
+
+}
