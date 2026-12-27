@@ -836,7 +836,7 @@ function viewDetails(id) {
         donation.expiry,
         donation.isVegetarian
             ? "Vegetarian (estimated)"
-            : "Non-vegetarian keyword detected"
+            : ""
     ];
 
     if (donation.distanceKm !== null) {
