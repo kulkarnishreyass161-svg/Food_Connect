@@ -609,6 +609,8 @@ router.get(
                     d.prepared_at,
                     d.expires_at,
                     d.pickup_location,
+                    d.pickup_latitude,
+                    d.pickup_longitude,
                     d.photos,
                     d.status,
                     d.created_at
