@@ -7,6 +7,8 @@
   <meta name="description" content="FoodConnect connects surplus food with communities that need it.">
   <title>FoodConnect — Share Food, Spread Hope</title>
   <link rel="stylesheet" href="style.css">
+  <link rel = "manifest" href = "./manifest.json">
+  <meta name = "theme-color" content ="#073D2D">
 </head>
 
 <body>
@@ -258,7 +260,17 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
-
+  <script src="script.js">
+    
+  </script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("FoodConnect PWA is ready"))
+            .catch(error => console.error("PWA Error:", error));
+    });
+}
+</script>
 </body>
 </html>
