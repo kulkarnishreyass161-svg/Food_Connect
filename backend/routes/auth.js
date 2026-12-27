@@ -20,23 +20,52 @@ function escapeHtml(value) {
 }
 
 // Send verification email using Resend
+// Send verification email using Resend
 async function sendVerificationEmail(name, email, token) {
-    const verificationLink =
-        `${process.env.FRONTEND_URL}/verify-email.html?token=${token}`;
+
+    const frontendUrl = process.env.FRONTEND_URL;
+
+    if (!frontendUrl) {
+        throw new Error("FRONTEND_URL is missing in Render environment variables.");
+    }
+
+    let verificationLink;
+
+    try {
+        const baseUrl = new URL(frontendUrl);
+
+        if (baseUrl.protocol !== "https:") {
+            throw new Error("FRONTEND_URL must use HTTPS.");
+        }
+
+        baseUrl.pathname = "/verify-email.html";
+        baseUrl.searchParams.set("token", token);
+
+        verificationLink = baseUrl.toString();
+
+    } catch (error) {
+        console.error("Invalid verification URL:", error.message);
+        throw new Error("Invalid verification URL configuration.");
+    }
 
     const { data, error } = await resend.emails.send({
         from: process.env.RESEND_FROM,
         to: [email],
         subject: "Verify your FoodConnect email",
+
         html: `
             <div style="font-family:Arial,sans-serif;padding:25px;">
                 <h2>Welcome to FoodConnect, ${escapeHtml(name)}!</h2>
+
                 <p>Thank you for registering.</p>
+
                 <p>Please click below to verify your email address:</p>
+
                 <a href="${verificationLink}"
                    style="background:#245c43;color:white;padding:12px 20px;text-decoration:none;border-radius:5px;">
                    Verify Email
                 </a>
+
                 <p>This link expires in 24 hours.</p>
             </div>
         `
