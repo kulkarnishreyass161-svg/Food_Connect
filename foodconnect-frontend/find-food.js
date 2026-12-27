@@ -437,10 +437,9 @@ function getFilteredDonations() {
         // DISTANCE FILTER
         let matchesDistance = true;
 
-        if (currentLocation) {
+        if (currentLocation && donation.distanceKm !== null) {
 
             matchesDistance =
-                donation.distanceKm !== null &&
                 donation.distanceKm <= maximumDistance;
         }
 
